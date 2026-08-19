@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>MISTERZX SaaS No API</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070a14;color:#f5f7ff;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}.app{max-width:920px;margin:auto;padding:18px 16px 90px}.hidden{display:none!important}.brand{display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#7957ff,#00d8ff)}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}h1{font-size:18px;margin:0}.muted{color:#94a0b9}.card{background:#10172a;border:1px solid #28334e;border-radius:18px;padding:17px;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.feature{min-height:145px}.icon{font-size:28px}.btn{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(135deg,#7957ff,#527dff);color:white;font-weight:800;cursor:pointer}.ghost{background:#121a2c;border:1px solid #2a3651}.input,.area,select{width:100%;padding:13px;background:#090f1d;border:1px solid #2a3651;border-radius:11px;color:#fff;margin:5px 0 9px}.area{min-height:120px;resize:vertical}.result{background:#090f1d;border:1px solid #2a3651;border-radius:12px;padding:14px;margin-top:12px;white-space:pre-wrap;line-height:1.5}.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(94%,650px);background:#0c1221ee;backdrop-filter:blur(14px);border:1px solid #293550;border-radius:18px;padding:7px;display:grid;grid-template-columns:repeat(5,1fr);z-index:5}.nav button{border:0;background:none;color:#9aa7c1;padding:7px;font-size:10px;border-radius:10px}.nav button.active{background:#7957ff25;color:#fff}.nav span{display:block;font-size:17px}.login{max-width:430px;margin:70px auto}.tag{display:inline-block;padding:5px 9px;border-radius:99px;background:#22c55e18;color:#70eca0;font-size:11px;font-weight:800}.row{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:350px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="login" class="app"><div class="card login">
+<div class="brand"><div class="logo">MZ</div><div><h1>MISTERZX SaaS</h1><small class="muted">100% No API</small></div></div>
+<h2 style="margin-top:28px">Login Demo</h2><p class="muted">Semua fitur berjalan lokal di browser.</p>
+<input id="email" class="input" type="email" placeholder="Email">
+<input id="pass" class="input" type="password" placeholder="Password">
+<div id="err" style="color:#ff9191;font-size:12px"></div>
+<button class="btn" style="width:100%" onclick="login()">🔐 Masuk</button>
+<div class="card" style="font-size:12px;margin-top:14px">Email: <b>demo@misterzx.ai</b><br>Password: <b>123456</b></div>
+</div></div>
+
+<div id="app" class="app hidden">
+<header><div class="brand"><div class="logo">MZ</div><div><h1>MISTERZX SaaS</h1><small class="muted">Local Demo • No API</small></div></div><button class="btn ghost" onclick="logout()">Logout</button></header>
+
+<section id="home" class="page">
+<div class="card"><span class="tag">● NO API REQUIRED</span><h2 style="margin:12px 0 5px">Dashboard</h2><p class="muted">Semua fitur demo diproses langsung di perangkat.</p></div>
+<div class="grid">
+<div class="card feature"><div class="icon">🤖</div><h3>AI Assistant</h3><p>Generator prompt dan ide berbasis template lokal.</p><button class="btn" onclick="show('ai')">Buka</button></div>
+<div class="card feature"><div class="icon">🛡️</div><h3>URL Security</h3><p>Analisis URL menggunakan aturan lokal.</p><button class="btn" onclick="show('security')">Scan</button></div>
+<div class="card feature"><div class="icon">📊</div><h3>Trading Risk</h3><p>Hitung risk amount dan position size.</p><button class="btn" onclick="show('trading')">Hitung</button></div>
+<div class="card feature"><div class="icon">📝</div><h3>Notes</h3><p>Catatan tersimpan dengan localStorage.</p><button class="btn" onclick="show('notes')">Buka</button></div>
+</div></section>
+
+<section id="ai" class="page hidden"><button class="btn ghost" onclick="show('home')">← Dashboard</button><div class="card" style="margin-top:12px"><h2>🤖 AI Assistant — Local</h2><select id="mode" class="input"><option>Ide Konten</option><option>Prompt Gambar</option><option>Prompt Video</option><option>Copywriting</option></select><textarea id="prompt" class="area" placeholder="Masukkan topik"></textarea><button class="btn" onclick="generateAI()">Generate</button><div id="air" class="result hidden"></div></div></section>
+
+<section id="security" class="page hidden"><button class="btn ghost" onclick="show('home')">← Dashboard</button><div class="card" style="margin-top:12px"><h2>🛡️ URL Security Analyzer</h2><input id="url" class="input" placeholder="https://example.com"><button class="btn" onclick="scanURL()">Analyze</button><div id="sr" class="result hidden"></div></div></section>
+
+<section id="trading" class="page hidden"><button class="btn ghost" onclick="show('home')">← Dashboard</button><div class="card" style="margin-top:12px"><h2>📊 Trading Risk Calculator</h2><input id="bal" class="input" type="number" placeholder="Balance"><input id="risk" class="input" type="number" step=".1" placeholder="Risk %"><input id="entry" class="input" type="number" placeholder="Entry"><input id="stop" class="input" type="number" placeholder="Stop Loss"><button class="btn" onclick="calcRisk()">Calculate</button><div id="tr" class="result hidden"></div><p class="muted" style="font-size:11px">Untuk edukasi/perhitungan saja, bukan rekomendasi investasi.</p></div></section>
+
+<section id="notes" class="page hidden"><button class="btn ghost" onclick="show('home')">← Dashboard</button><div class="card" style="margin-top:12px"><h2>📝 Local Notes</h2><textarea id="note" class="area" placeholder="Tulis catatan"></textarea><div class="row"><button class="btn" onclick="saveNote()">Simpan</button><button class="btn ghost" onclick="clearNotes()">Hapus Semua</button></div><div id="notesList"></div></div></section>
+
+<section id="account" class="page hidden"><div class="card"><h2>👤 Account</h2><p>User: <b>Demo User</b></p><p>Plan: <b>FREE LOCAL</b></p><p>API: <b>Not Required</b></p><p>Storage: <b>Browser localStorage</b></p></div></section>
+</div>
+
+<nav id="nav" class="nav hidden">
+<button onclick="show('home')" data-p="home"><span>⌂</span>Home</button>
+<button onclick="show('ai')" data-p="ai"><span>🤖</span>AI</button>
+<button onclick="show('security')" data-p="security"><span>🛡️</span>Security</button>
+<button onclick="show('trading')" data-p="trading"><span>📊</span>Trading</button>
+<button onclick="show('account')" data-p="account"><span>👤</span>Account</button>
+</nav>
+
+<script>
+const DEMO={email:"demo@misterzx.ai",pass:"123456"},$=id=>document.getElementById(id);
+function login(){if($("email").value.trim().toLowerCase()===DEMO.email&&$("pass").value===DEMO.pass){localStorage.mzSession="1";start()}else $("err").textContent="Login salah. Gunakan akun demo."}
+function start(){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("nav").classList.remove("hidden");show("home")}
+function logout(){localStorage.removeItem("mzSession");location.reload()}
+function show(id){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.p===id));scrollTo(0,0)}
+function generateAI(){let q=$("prompt").value.trim(),m=$("mode").value,r=$("air");r.classList.remove("hidden");if(!q){r.textContent="Masukkan topik.";return}let a={"Ide Konten":`5 ide konten tentang "${q}":\n\n1. Hook mengejutkan + fakta utama\n2. Tutorial 3 langkah\n3. Kesalahan yang sering dilakukan\n4. Studi kasus sebelum/sesudah\n5. Challenge + CTA\n\nCTA: Follow MISTERZX untuk ide berikutnya.`,"Prompt Gambar":`PROMPT GAMBAR:\nCinematic premium scene about ${q}, realistic Indonesian environment, dramatic lighting, high detail, professional composition, vertical 9:16, clean background, no watermark.`,"Prompt Video":`PROMPT VIDEO:\nCreate an 8-second cinematic vertical video about ${q}. Smooth camera movement, realistic lighting, natural motion, detailed environment, 9:16.`,"Copywriting":`HOOK: Jangan lewatkan ${q}!\n\nBODY: Jelaskan manfaat utama secara singkat, tampilkan contoh/bukti, lalu arahkan audiens ke tindakan.\n\nCTA: Coba sekarang dan bagikan.`}[m];r.textContent=a}
+function scanURL(){let v=$("url").value.trim(),r=$("sr");r.classList.remove("hidden");try{let u=new URL(v),score=50,notes=[];if(u.protocol==="https:"){score+=30;notes.push("✓ HTTPS aktif")}else{score-=25;notes.push("⚠ Tidak menggunakan HTTPS")}if(/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(u.hostname)){score-=10;notes.push("⚠ Host berupa IP literal")}if(u.hostname.includes("xn--")){score-=15;notes.push("⚠ Punycode terdeteksi")}if(u.port&&u.port!=="80"&&u.port!=="443"){score-=5;notes.push("⚠ Port non-standar")}score=Math.max(0,Math.min(100,score));r.textContent=`Security Score: ${score}/100\n\nHostname: ${u.hostname}\nProtocol: ${u.protocol}\n\n${notes.join("\n")||"Tidak ada indikator sederhana yang terdeteksi."}\n\nCatatan: analisis ini bersifat heuristik lokal dan bukan jaminan keamanan.`}catch(e){r.textContent="URL tidak valid."}}
+function calcRisk(){let b=+$("bal").value,p=+$("risk").value,e=+$("entry").value,s=+$("stop").value,r=$("tr");r.classList.remove("hidden");if(!(b>0&&p>0&&e>0&&s>0)||e===s){r.textContent="Isi semua nilai dengan benar.";return}let money=b*p/100,d=Math.abs(e-s),size=money/d;r.textContent=`Risk amount: ${money.toLocaleString("id-ID")}\nStop distance: ${d}\nPosition size teoritis: ${size.toFixed(4)} unit\n\nRumus: risk amount ÷ jarak stop.`}
+function saveNote(){let n=$("note").value.trim();if(!n)return;let a=JSON.parse(localStorage.getItem("mzNotes")||"[]");a.unshift({text:n,date:new Date().toLocaleString("id-ID")});localStorage.setItem("mzNotes",JSON.stringify(a));$("note").value="";renderNotes()}
+function clearNotes(){localStorage.removeItem("mzNotes");renderNotes()}
+function renderNotes(){let a=JSON.parse(localStorage.getItem("mzNotes")||"[]");$("notesList").innerHTML=a.length?a.map(x=>`<div class="result">${x.date}\n${String(x.text).replace(/[<>&]/g,"")}</div>`).join(""):'<p class="muted">Belum ada catatan.</p>'}
+renderNotes();if(localStorage.getItem("mzSession")==="1")start();
+</script>
+</body>
+</html>
